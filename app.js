@@ -1,4 +1,4 @@
-import { initScene4D } from './scene4d.js?v=20261226b';
+import { initScene4D } from './scene4d.js?v=20261226c';
 
 // Optional Web3Forms access key (https://web3forms.com). When left empty, submitting
 // the form opens the instant zero-failure Dispatch Card (Gmail Web / Mail App / Telegram / Copy).
@@ -8,9 +8,11 @@ const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
 
 const FALLBACK_STATS = {
   followers: 0,
-  publicRepos: 6,
+  publicRepos: 7,
   latestTag: 'v3.5.4',
   latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v3.5.4',
+  oneReadTag: 'v1.0.0',
+  oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
 };
 
 const FALLBACK_ORG_REPOS = [
@@ -167,12 +169,21 @@ function applyStats(stats) {
   const reposEl = document.getElementById('stat-repos');
   const releaseEl = document.getElementById('stat-release');
   const releaseBtn = document.getElementById('org-latest-release-btn');
+  const oneReadEl = document.getElementById('stat-oneread');
+  const oneReadBtn = document.getElementById('one-read-release-btn');
   if (followersEl) followersEl.textContent = String(stats.followers);
   if (reposEl) reposEl.textContent = String(stats.publicRepos);
   if (releaseEl) releaseEl.textContent = stats.latestTag;
   if (releaseBtn) {
     releaseBtn.href = stats.latestUrl;
     releaseBtn.textContent = `Latest Release (${stats.latestTag})`;
+  }
+  const oneReadTag = stats.oneReadTag || FALLBACK_STATS.oneReadTag;
+  const oneReadUrl = stats.oneReadUrl || FALLBACK_STATS.oneReadUrl;
+  if (oneReadEl) oneReadEl.textContent = oneReadTag;
+  if (oneReadBtn) {
+    oneReadBtn.href = oneReadUrl;
+    oneReadBtn.textContent = `Release ${oneReadTag} →`;
   }
 }
 
@@ -200,16 +211,19 @@ async function syncLiveGitHub() {
   renderOrgRepos(cached?.orgRepos || [], initialStats.latestTag);
 
   try {
-    const [user, release, orgRepos] = await Promise.all([
+    const [user, release, orgRepos, oneReadRel] = await Promise.all([
       fetchJsonWithTimeout('https://api.github.com/users/OneShadowAK'),
       fetchJsonWithTimeout('https://api.github.com/repos/YoMitsuApp/YoMiTsu/releases/latest'),
       fetchJsonWithTimeout('https://api.github.com/orgs/YoMitsuApp/repos?sort=updated&per_page=10'),
+      fetchJsonWithTimeout('https://api.github.com/repos/OneShadowAK/ONE-READ/releases/latest').catch(() => null),
     ]);
     const stats = {
       followers: Number(user?.followers ?? FALLBACK_STATS.followers),
       publicRepos: Number(user?.public_repos ?? FALLBACK_STATS.publicRepos),
       latestTag: String(release?.tag_name || FALLBACK_STATS.latestTag),
       latestUrl: String(release?.html_url || FALLBACK_STATS.latestUrl),
+      oneReadTag: String(oneReadRel?.tag_name || FALLBACK_STATS.oneReadTag),
+      oneReadUrl: String(oneReadRel?.html_url || FALLBACK_STATS.oneReadUrl),
     };
     const reposList = Array.isArray(orgRepos) ? orgRepos : [];
     applyStats(stats);

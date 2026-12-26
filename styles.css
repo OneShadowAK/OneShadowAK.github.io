@@ -914,6 +914,24 @@ textarea {
 .repo-link {
   color: var(--accent-2);
   font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.repo-link:hover {
+  color: #a5f3fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 /* Filter Bar & Bento Grid */
@@ -1551,6 +1569,14 @@ textarea {
     backdrop-filter: none !important;
     padding: 10px !important;
     break-inside: avoid;
+  }
+
+  .card-links {
+    border-top-color: #d1d5db !important;
+  }
+
+  .repo-link {
+    color: #111827 !important;
   }
 
   .stack-list li {
