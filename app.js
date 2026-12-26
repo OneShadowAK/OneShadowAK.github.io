@@ -1,4 +1,4 @@
-import { initScene4D } from './scene4d.js';
+import { initScene4D } from './scene4d.js?v=20261226b';
 
 // Optional Web3Forms access key (https://web3forms.com). When left empty, submitting
 // the form opens the instant zero-failure Dispatch Card (Gmail Web / Mail App / Telegram / Copy).
@@ -461,6 +461,7 @@ function initContactPipeline() {
   const dispatchCard = document.getElementById('dispatch-card');
   const dispatchGmail = document.getElementById('dispatch-gmail-btn');
   const dispatchMailto = document.getElementById('dispatch-mailto-btn');
+  const dispatchTelegram = document.getElementById('dispatch-telegram-btn');
   const dispatchCopy = document.getElementById('dispatch-copy-btn');
   const dispatchPreview = document.getElementById('dispatch-preview');
   const dispatchClose = document.getElementById('dispatch-close-btn');
@@ -498,7 +499,7 @@ function initContactPipeline() {
       }
     }
     if (statusEl) {
-      statusEl.textContent = 'Ready to send — pick Gmail Web, Mail App, Telegram, or Copy below.';
+      statusEl.textContent = 'Ready to send — choose Gmail, Mail App, Telegram, or Copy below.';
       statusEl.className = 'form-status ok';
     }
   }
@@ -507,6 +508,19 @@ function initContactPipeline() {
     dispatchClose.addEventListener('click', () => {
       dispatchCard.hidden = true;
       dispatchCard.classList.remove('open');
+    });
+  }
+
+  if (dispatchTelegram) {
+    dispatchTelegram.addEventListener('click', async () => {
+      if (lastFormattedMessage) {
+        const ok = await copyTextSafe(lastFormattedMessage);
+        showToast(
+          ok
+            ? 'Message copied! Paste & send in Telegram.'
+            : 'Opening Telegram — copy your message from the preview.'
+        );
+      }
     });
   }
 
@@ -576,17 +590,19 @@ function initContactPipeline() {
     });
   }
 
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', async () => {
+  const bindCopyEmail = (btn, resetLabel) => {
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
       await copyTextSafe(CONTACT_EMAIL);
-      copyEmailBtn.textContent = 'Copied!';
-      showToast('Copied to clipboard!');
+      btn.textContent = 'Copied!';
+      showToast('Copied yomitsuapp@gmail.com!');
       setTimeout(() => {
-        copyEmailBtn.textContent = 'Copy';
+        btn.textContent = resetLabel;
       }, 2200);
     });
-  }
+  };
+  bindCopyEmail(document.getElementById('copy-email-btn'), 'Copy');
+  bindCopyEmail(document.getElementById('quick-copy-email-btn'), `Copy Email (${CONTACT_EMAIL})`);
 
   document.querySelectorAll('[data-telegram-link]').forEach((a) => {
     a.href = TELEGRAM_URL;
