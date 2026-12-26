@@ -30,12 +30,46 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+html.no-lenis {
+  scroll-behavior: smooth;
+}
+
+html.lenis-active,
+html.lenis-active body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Slim top Scroll Progress Ribbon driven by Lenis */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #7c5cff 0%, #00e5ff 45%, #10b981 74%, #f5b942 100%);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+  will-change: transform;
 }
 
 body {
@@ -421,6 +455,142 @@ textarea {
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: -0.045em;
+}
+
+.hero-mask-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero-line-mask {
+  display: block;
+}
+
+/* Pulsing Status Dot on Project Cards */
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #bbf7d0;
+}
+
+.live-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseRing 2.4s infinite;
+}
+
+/* Dual-direction Kinetic Tech Marquee above Stack Matrix */
+.marquee-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 26px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+  animation: marqueeLeft 30s linear infinite;
+}
+
+.marquee-track.reverse {
+  animation: marqueeRight 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.ticker-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 18, 34, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #dbeafe;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.ticker-pill:hover {
+  border-color: var(--accent-2);
+  color: #fff;
+  background: rgba(0, 229, 255, 0.14);
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Zero-Failure Inline Contact Dispatch Card */
+.dispatch-card {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.36);
+  background: linear-gradient(155deg, rgba(10, 20, 38, 0.92), rgba(16, 15, 34, 0.92));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.dispatch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dispatch-head strong {
+  font-family: var(--font-display);
+  color: #7cebff;
+  font-size: 0.98rem;
+}
+
+.dispatch-preview {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(5, 6, 11, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.dispatch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media print {
+  .scroll-progress-track,
+  .marquee-wrap,
+  .dispatch-card {
+    display: none !important;
+  }
 }
 
 .hero-title .gradient-text {

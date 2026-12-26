@@ -1,5 +1,11 @@
 import { initScene4D } from './scene4d.js';
 
+// Optional Web3Forms access key (https://web3forms.com). When left empty, submitting
+// the form opens the instant zero-failure Dispatch Card (Gmail Web / Mail App / Telegram / Copy).
+const WEB3FORMS_ACCESS_KEY = '';
+const CONTACT_EMAIL = 'yomitsuapp@gmail.com';
+const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
+
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 6,
@@ -14,7 +20,6 @@ const FALLBACK_ORG_REPOS = [
       'Cross-platform Flutter + Rust 7-world media aggregation & reader suite (Android, Linux, Windows, macOS, iOS) with Kotatsu-grade comic reader, 28 native locales, Qidian live scraper & CI/CD releases.',
     language: 'Dart / Rust',
     stars: 0,
-    forks: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
     badge: 'Flagship • v3.5.4',
   },
@@ -24,7 +29,6 @@ const FALLBACK_ORG_REPOS = [
       'High-performance Rust & Python multi-source scraper registry (243 audited sources) powering comics, novels, donghua, anime, and Asian drama catalogs with live 12h health telemetry.',
     language: 'Python / Rust',
     stars: 0,
-    forks: 0,
     url: 'https://github.com/YoMitsuApp/yomitsu-parsers',
     badge: 'OTA Registry',
   },
@@ -34,15 +38,16 @@ const FALLBACK_ORG_REPOS = [
       'Real-time Discord/Fluxer-inspired community hub powering YoMiTsu Discussion with OAuth sign-in, isolated custom server channels, roles, threads, and schema definitions.',
     language: 'TypeScript',
     stars: 0,
-    forks: 0,
     url: 'https://github.com/YoMitsuApp/yomitsu-discussion',
     badge: 'Fluxer Fork',
   },
 ];
 
 const FEATURED_ORDER = ['YoMiTsu', 'yomitsu-parsers', 'yomitsu-discussion'];
-const CONTACT_EMAIL = 'yomitsuapp@gmail.com';
-const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
+const ZONE_IDS = ['hero', 'yomitsu', 'projects', 'skills', 'contact'];
+
+let sceneApi = null;
+let lenisInstance = null;
 
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -60,6 +65,27 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+async function copyTextSafe(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      return true;
+    } catch {
+      return false;
+    }
+  }
 }
 
 function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
@@ -80,7 +106,6 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
       description: desc,
       language: live?.language || fb.language,
       stars: live?.stargazers_count ?? fb.stars,
-      forks: live?.forks_count ?? fb.forks,
       url: live?.html_url || fb.url,
       badge: name === 'YoMiTsu' ? `Flagship • ${latestTag}` : fb.badge,
     };
@@ -89,7 +114,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
   container.innerHTML = cards
     .map(
       (r) => `
-      <article class="glass-card repo-card tilt-card">
+      <article class="glass-card repo-card tilt-card fan-card">
         <div class="repo-card-head">
           <a class="repo-name" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.name)}</a>
           <span class="lang-badge">${escapeHtml(r.language)}</span>
@@ -104,6 +129,37 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     .join('');
 
   bindCardInteractions();
+  animateOrgFanCards();
+}
+
+function animateOrgFanCards() {
+  if (
+    !window.gsap ||
+    !window.ScrollTrigger ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+  const fanCards = document.querySelectorAll('#org-repos-grid .fan-card');
+  if (!fanCards.length) return;
+  window.gsap.fromTo(
+    fanCards,
+    { y: 34, opacity: 0, rotateX: 8 },
+    {
+      y: 0,
+      opacity: 1,
+      rotateX: 0,
+      duration: 0.72,
+      stagger: 0.1,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: '#yomitsu',
+        start: 'top 76%',
+        once: true,
+      },
+    }
+  );
 }
 
 function applyStats(stats) {
@@ -111,13 +167,12 @@ function applyStats(stats) {
   const reposEl = document.getElementById('stat-repos');
   const releaseEl = document.getElementById('stat-release');
   const releaseBtn = document.getElementById('org-latest-release-btn');
-
   if (followersEl) followersEl.textContent = String(stats.followers);
   if (reposEl) reposEl.textContent = String(stats.publicRepos);
   if (releaseEl) releaseEl.textContent = stats.latestTag;
   if (releaseBtn) {
     releaseBtn.href = stats.latestUrl;
-    releaseBtn.innerHTML = releaseBtn.innerHTML.replace(/v\d+\.\d+\.\d+/g, stats.latestTag);
+    releaseBtn.textContent = `Latest Release (${stats.latestTag})`;
   }
 }
 
@@ -134,7 +189,6 @@ async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
 }
 
 async function syncLiveGitHub() {
-  // Hydrate instantly from cached or static fallback values first
   let cached = null;
   try {
     cached = JSON.parse(localStorage.getItem('yomitsu_gh_cache_v1') || 'null');
@@ -151,7 +205,6 @@ async function syncLiveGitHub() {
       fetchJsonWithTimeout('https://api.github.com/repos/YoMitsuApp/YoMiTsu/releases/latest'),
       fetchJsonWithTimeout('https://api.github.com/orgs/YoMitsuApp/repos?sort=updated&per_page=10'),
     ]);
-
     const stats = {
       followers: Number(user?.followers ?? FALLBACK_STATS.followers),
       publicRepos: Number(user?.public_repos ?? FALLBACK_STATS.publicRepos),
@@ -159,7 +212,6 @@ async function syncLiveGitHub() {
       latestUrl: String(release?.html_url || FALLBACK_STATS.latestUrl),
     };
     const reposList = Array.isArray(orgRepos) ? orgRepos : [];
-
     applyStats(stats);
     renderOrgRepos(reposList, stats.latestTag);
     try {
@@ -168,14 +220,12 @@ async function syncLiveGitHub() {
         JSON.stringify({ stats, orgRepos: reposList, ts: Date.now() })
       );
     } catch {
-      // Ignore quota errors
+      // Ignore storage quota errors
     }
   } catch {
-    // Silent fallback — cached or static values are already visible!
+    // Cached/static fallback already displayed cleanly
   }
 }
-
-let sceneApi = null;
 
 function bindCardInteractions() {
   const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -191,9 +241,9 @@ function bindCardInteractions() {
       card.style.setProperty('--mx', `${x}px`);
       card.style.setProperty('--my', `${y}px`);
       if (card.classList.contains('tilt-card') && !(sceneApi && sceneApi.getEcoMode())) {
-        const rx = ((y / rect.height) - 0.5) * -5.2;
-        const ry = ((x / rect.width) - 0.5) * 6.2;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        const rx = (y / rect.height - 0.5) * -6.0;
+        const ry = (x / rect.width - 0.5) * 7.0;
+        card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
       }
     });
 
@@ -203,40 +253,149 @@ function bindCardInteractions() {
   });
 }
 
-function bindMagneticButtons() {
+function bindMagneticElements() {
   if (!window.matchMedia('(pointer: fine)').matches) return;
-  document.querySelectorAll('.magnetic').forEach((btn) => {
-    btn.addEventListener('pointermove', (e) => {
+  document.querySelectorAll('.magnetic').forEach((el) => {
+    if (el.dataset.magBound === '1') return;
+    el.dataset.magBound = '1';
+    el.addEventListener('pointermove', (e) => {
       if (sceneApi && sceneApi.getEcoMode()) return;
-      const r = btn.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
       const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
-      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
     });
-    btn.addEventListener('pointerleave', () => {
-      btn.style.transform = '';
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
     });
   });
 }
 
 function initFilters() {
   const pills = document.querySelectorAll('.filter-pill');
-  const cards = document.querySelectorAll('#bento-projects .bento-card');
+  const cards = Array.from(document.querySelectorAll('#bento-projects .bento-card'));
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const filter = pill.dataset.filter || 'all';
       pills.forEach((p) => p.classList.toggle('active', p === pill));
+
+      // Smooth Flip-style transition across showcase cards
+      const showing = [];
       cards.forEach((card) => {
         const cat = card.dataset.category || '';
         const visible = filter === 'all' || cat.split(/\s+/).includes(filter);
         card.classList.toggle('hidden', !visible);
+        if (visible) showing.push(card);
       });
+
+      if (window.gsap && showing.length) {
+        window.gsap.fromTo(
+          showing,
+          { opacity: 0, scale: 0.94, y: 18 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.45,
+            stagger: 0.055,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
+      if (window.ScrollTrigger) {
+        setTimeout(() => window.ScrollTrigger.refresh(), 60);
+      }
     });
   });
 }
 
-function initReveals() {
-  const els = document.querySelectorAll('.reveal');
+function initSmoothScrollAndChoreography() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progressBar = document.getElementById('scroll-progress-bar');
+
+  if (window.Lenis && !reduced) {
+    document.documentElement.classList.add('lenis-active');
+    lenisInstance = new window.Lenis({
+      lerp: 0.085,
+      duration: 1.25,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.6,
+      infinite: false,
+    });
+
+    lenisInstance.on('scroll', (e) => {
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${Math.max(0, Math.min(1, e.progress || 0))})`;
+      }
+      if (sceneApi) sceneApi.setScrollProgress(e.progress || 0, e.velocity || 0);
+      if (window.ScrollTrigger) window.ScrollTrigger.update();
+    });
+
+    if (window.gsap) {
+      window.gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  } else {
+    document.documentElement.classList.add('no-lenis');
+    window.addEventListener(
+      'scroll',
+      () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const prog = Math.max(0, Math.min(1, window.scrollY / max));
+        if (progressBar) progressBar.style.transform = `scaleX(${prog})`;
+        if (sceneApi) sceneApi.setScrollProgress(prog, 0);
+      },
+      { passive: true }
+    );
+  }
+
+  // Smooth Lenis anchor scrolling for dock, CTAs, mobile drawer & footer top link
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      if (lenisInstance) {
+        lenisInstance.scrollTo(target, { offset: -84, duration: 1.4 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Section-by-section zone switching for 3D/4D morphing choreography
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const sectionEls = ZONE_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+  if ('IntersectionObserver' in window && sectionEls.length) {
+    const zoneIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute('id');
+          const zoneIdx = ZONE_IDS.indexOf(id);
+          if (zoneIdx >= 0 && sceneApi) sceneApi.setActiveZone(zoneIdx);
+          navLinks.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+          });
+        });
+      },
+      { rootMargin: '-34% 0px -48% 0px', threshold: 0 }
+    );
+    sectionEls.forEach((s) => zoneIo.observe(s));
+  }
+
+  // Reveal observer fallback
+  const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -247,77 +406,120 @@ function initReveals() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
-    els.forEach((el) => io.observe(el));
+    revealEls.forEach((el) => io.observe(el));
   } else {
-    els.forEach((el) => el.classList.add('is-visible'));
+    revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Active nav highlighting
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  if ('IntersectionObserver' in window && sections.length && navLinks.length) {
-    const navIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
-          });
-        });
-      },
-      { rootMargin: '-38% 0px -48% 0px', threshold: 0 }
-    );
-    sections.forEach((s) => navIo.observe(s));
-  }
-}
-
-function initSmoothScrollAndGsap() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lenis = null;
-  if (window.Lenis && !reduced) {
-    lenis = new window.Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.3,
-    });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-
-  if (window.gsap && window.ScrollTrigger) {
+  // GSAP distinct section choreographies
+  if (window.gsap && window.ScrollTrigger && !reduced) {
     window.gsap.registerPlugin(window.ScrollTrigger);
-    if (lenis) {
-      lenis.on('scroll', window.ScrollTrigger.update);
-    }
-    window.ScrollTrigger.create({
-      trigger: document.body,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => {
-        if (sceneApi) sceneApi.setScrollProgress(self.progress);
-      },
+
+    // Zone 1 (#hero): masked kinetic clip-path reveal + parallax stat pills
+    window.gsap.from('.hero-line-mask', {
+      yPercent: 112,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: 'power4.out',
+      clearProps: 'transform,opacity',
     });
     window.gsap.from('.hero-stagger', {
-      y: 26,
+      y: 22,
       opacity: 0,
-      duration: 0.78,
+      duration: 0.72,
       stagger: 0.08,
+      delay: 0.18,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     });
+    window.gsap.to('.hero-stats', {
+      y: -26,
+      ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
+    });
+
+    // Zone 4 (#skills): staggered wave cascade across the 4-column Stack Matrix
+    window.gsap.from('#skills .stack-card', {
+      y: 38,
+      opacity: 0,
+      duration: 0.65,
+      stagger: { amount: 0.42, from: 'start' },
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '#skills .stack-grid', start: 'top 82%', once: true },
+    });
   }
 }
 
-function initContactForm() {
+function initContactPipeline() {
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('form-status');
   const submitBtn = document.getElementById('contact-submit-btn');
+  const dispatchCard = document.getElementById('dispatch-card');
+  const dispatchGmail = document.getElementById('dispatch-gmail-btn');
+  const dispatchMailto = document.getElementById('dispatch-mailto-btn');
+  const dispatchCopy = document.getElementById('dispatch-copy-btn');
+  const dispatchPreview = document.getElementById('dispatch-preview');
+  const dispatchClose = document.getElementById('dispatch-close-btn');
+
+  let lastFormattedMessage = '';
+
+  function openDispatchCard(payload) {
+    const emailSubject = `[Portfolio] ${payload.subject} — ${payload.name}`;
+    const emailBody = `From: ${payload.name} <${payload.email}>\nTopic: ${payload.subject}\n\n${payload.message}`;
+    lastFormattedMessage = `Subject: ${emailSubject}\n\n${emailBody}`;
+
+    if (dispatchGmail) {
+      dispatchGmail.href =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}` +
+        `&su=${encodeURIComponent(emailSubject)}` +
+        `&body=${encodeURIComponent(emailBody)}`;
+    }
+    if (dispatchMailto) {
+      dispatchMailto.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(emailSubject)}` +
+        `&body=${encodeURIComponent(emailBody)}`;
+    }
+    if (dispatchPreview) {
+      dispatchPreview.textContent = lastFormattedMessage;
+    }
+    if (dispatchCard) {
+      dispatchCard.hidden = false;
+      dispatchCard.classList.add('open');
+      if (window.gsap) {
+        window.gsap.fromTo(
+          dispatchCard,
+          { opacity: 0, y: 12, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power2.out' }
+        );
+      }
+    }
+    if (statusEl) {
+      statusEl.textContent = 'Ready to send — pick Gmail Web, Mail App, Telegram, or Copy below.';
+      statusEl.className = 'form-status ok';
+    }
+  }
+
+  if (dispatchClose && dispatchCard) {
+    dispatchClose.addEventListener('click', () => {
+      dispatchCard.hidden = true;
+      dispatchCard.classList.remove('open');
+    });
+  }
+
+  if (dispatchCopy) {
+    dispatchCopy.addEventListener('click', async () => {
+      const ok = await copyTextSafe(lastFormattedMessage);
+      dispatchCopy.textContent = ok ? 'Copied!' : 'Copy Failed';
+      showToast(ok ? 'Formatted message copied!' : 'Select & copy preview above.');
+      setTimeout(() => {
+        dispatchCopy.textContent = 'Copy Formatted Message';
+      }, 2200);
+    });
+  }
 
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -328,8 +530,6 @@ function initContactForm() {
         email: String(fd.get('email') || '').trim(),
         subject: String(fd.get('subject') || 'General').trim(),
         message: String(fd.get('message') || '').trim(),
-        _subject: `[Portfolio] ${String(fd.get('subject') || 'Message')} — ${String(fd.get('name') || 'Visitor')}`,
-        _captcha: 'false',
       };
       if (!payload.name || !payload.email || !payload.message) {
         statusEl.textContent = 'Please complete your name, email, and message.';
@@ -337,67 +537,57 @@ function initContactForm() {
         return;
       }
 
-      submitBtn.disabled = true;
-      const origLabel = submitBtn.textContent;
-      submitBtn.textContent = 'Sending...';
-      statusEl.textContent = '';
-      statusEl.className = 'form-status';
-
-      try {
-        const resp = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || data.success === 'false') {
-          throw new Error(data.message || `HTTP ${resp.status}`);
+      // If Web3Forms key is configured, attempt direct API delivery first.
+      if (WEB3FORMS_ACCESS_KEY.trim()) {
+        submitBtn.disabled = true;
+        const origLabel = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+        try {
+          const resp = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY.trim(),
+              from_name: payload.name,
+              email: payload.email,
+              subject: `[Portfolio] ${payload.subject} — ${payload.name}`,
+              message: payload.message,
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || data.success === false) {
+            throw new Error(data.message || `HTTP ${resp.status}`);
+          }
+          form.reset();
+          if (dispatchCard) dispatchCard.hidden = true;
+          statusEl.textContent = 'Message delivered directly! I will reply soon.';
+          statusEl.className = 'form-status ok';
+          showToast('Message delivered!');
+          return;
+        } catch {
+          // Gracefully fall through to zero-failure instant Dispatch Card (no red error!)
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
         }
-        form.reset();
-        statusEl.textContent = 'Message sent! I will reply directly to your email.';
-        statusEl.className = 'form-status ok';
-        showToast('Message sent successfully!');
-      } catch {
-        const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-          payload._subject
-        )}&body=${encodeURIComponent(
-          `From: ${payload.name} <${payload.email}>\n\n${payload.message}`
-        )}`;
-        statusEl.innerHTML = `Direct endpoint unavailable right now. <a href="${mailtoHref}" style="color:#00e5ff;text-decoration:underline;">Open pre-filled email draft instead →</a>`;
-        statusEl.className = 'form-status err';
-        showToast('Fallback email draft ready.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = origLabel;
       }
+
+      openDispatchCard(payload);
     });
   }
 
-  const copyBtn = document.getElementById('copy-email-btn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(CONTACT_EMAIL);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = CONTACT_EMAIL;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      copyBtn.textContent = 'Copied!';
-      showToast(`Copied ${CONTACT_EMAIL}`);
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      await copyTextSafe(CONTACT_EMAIL);
+      copyEmailBtn.textContent = 'Copied!';
+      showToast('Copied to clipboard!');
       setTimeout(() => {
-        copyBtn.textContent = 'Copy';
+        copyEmailBtn.textContent = 'Copy';
       }, 2200);
     });
   }
 
-  // Sync live Telegram URL button safely
   document.querySelectorAll('[data-telegram-link]').forEach((a) => {
     a.href = TELEGRAM_URL;
   });
@@ -449,11 +639,10 @@ function initHeaderControls() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderControls();
-  initSmoothScrollAndGsap();
-  initReveals();
+  initSmoothScrollAndChoreography();
   initFilters();
   bindCardInteractions();
-  bindMagneticButtons();
-  initContactForm();
+  bindMagneticElements();
+  initContactPipeline();
   syncLiveGitHub();
 });
