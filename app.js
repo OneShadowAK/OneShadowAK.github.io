@@ -9,8 +9,8 @@ const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 7,
-  latestTag: 'v5.0.5',
-  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.5',
+  latestTag: 'v5.0.6',
+  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.6',
   oneReadTag: 'v1.0.0',
   oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
 };
@@ -19,11 +19,11 @@ const FALLBACK_ORG_REPOS = [
   {
     name: 'YoMiTsu',
     description:
-      'Pure-Kotlin native Android 8-panel suite (Comics, Novels, Anime, Donghua, Dramas & Tracker) with Media3 streaming, real server labels, 37 icon animations, bottom-nav ambient FX & auto-screenshot GitHub reporting.',
+      'Pure-Kotlin native Android 8-panel suite with detailed in-app Changelog & Update Card, 10 dark-purple cyber-cat animated splash screens (6–10s), universal in-place broken-source reporting, Media3 streaming, real server labels, bottom-nav ambient FX & 7-service Tracker sync.',
     language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
-    badge: 'Flagship • v5.0.5',
+    badge: 'Flagship • v5.0.6',
   },
   {
     name: 'yomitsu-parsers',
@@ -101,7 +101,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     if (!live && !fb) return null;
     const desc =
       name === 'YoMiTsu'
-        ? fb.description.replace('v5.0.5', latestTag)
+        ? fb.description.replace('v5.0.6', latestTag)
         : live?.description || fb.description;
     return {
       name,
