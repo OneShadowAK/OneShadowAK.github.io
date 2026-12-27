@@ -9,8 +9,8 @@ const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 7,
-  latestTag: 'v3.5.4',
-  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v3.5.4',
+  latestTag: 'v5.0.5',
+  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.5',
   oneReadTag: 'v1.0.0',
   oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
 };
@@ -19,29 +19,29 @@ const FALLBACK_ORG_REPOS = [
   {
     name: 'YoMiTsu',
     description:
-      'Cross-platform Flutter + Rust 7-world media aggregation & reader suite (Android, Linux, Windows, macOS, iOS) with Kotatsu-grade comic reader, 28 native locales, Qidian live scraper & CI/CD releases.',
-    language: 'Dart / Rust',
+      'Pure-Kotlin native Android 8-panel suite (Comics, Novels, Anime, Donghua, Dramas & Tracker) with Media3 streaming, real server labels, 37 icon animations, bottom-nav ambient FX & auto-screenshot GitHub reporting.',
+    language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
-    badge: 'Flagship • v3.5.4',
+    badge: 'Flagship • v5.0.5',
   },
   {
     name: 'yomitsu-parsers',
     description:
-      'High-performance Rust & Python multi-source scraper registry (243 audited sources) powering comics, novels, donghua, anime, and Asian drama catalogs with live 12h health telemetry.',
-    language: 'Python / Rust',
+      'Unified pure-Kotlin MediaDomain-isolated parser engine powering Comic, Novel, Donghua, Anime & Drama catalogs with real <option> server labels and hardened CI/CD.',
+    language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/yomitsu-parsers',
-    badge: 'OTA Registry',
+    badge: 'Pure Kotlin Parsers',
   },
   {
     name: 'yomitsu-discussion',
     description:
-      'Real-time Discord/Fluxer-inspired community hub powering YoMiTsu Discussion with OAuth sign-in, isolated custom server channels, roles, threads, and schema definitions.',
-    language: 'TypeScript',
+      'Community discussion module & Discord bridge backing YoMiTsu live discussions.',
+    language: 'Kotlin / TypeScript',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/yomitsu-discussion',
-    badge: 'Fluxer Fork',
+    badge: 'Discussion Hub',
   },
 ];
 
@@ -101,7 +101,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     if (!live && !fb) return null;
     const desc =
       name === 'YoMiTsu'
-        ? fb.description.replace('v3.5.4', latestTag)
+        ? fb.description.replace('v5.0.5', latestTag)
         : live?.description || fb.description;
     return {
       name,
