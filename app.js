@@ -9,8 +9,8 @@ const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 7,
-  latestTag: 'v5.0.7',
-  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.7',
+  latestTag: 'v5.0.8',
+  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.8',
   oneReadTag: 'v1.0.0',
   oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
   liveInstalls: '104+',
@@ -24,7 +24,7 @@ const FALLBACK_ORG_REPOS = [
     language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
-    badge: 'Flagship • v5.0.7',
+    badge: 'Flagship • v5.0.8',
   },
   {
     name: 'yomitsu-parsers',
@@ -102,7 +102,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     if (!live && !fb) return null;
     const desc =
       name === 'YoMiTsu'
-        ? fb.description.replace('v5.0.7', latestTag)
+        ? fb.description.replace('v5.0.8', latestTag)
         : live?.description || fb.description;
     return {
       name,
