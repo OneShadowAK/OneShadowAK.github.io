@@ -4,13 +4,13 @@ import { initScene4D } from './scene4d.js?v=20261226c';
 // the form opens the instant zero-failure Dispatch Card (Gmail Web / Mail App / Telegram / Copy).
 const WEB3FORMS_ACCESS_KEY = '';
 const CONTACT_EMAIL = 'yomitsuapp@gmail.com';
-const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
+const TELEGRAM_URL = 'https://t.me/+ZmskPRQo9RFmMTI1';
 
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 7,
-  latestTag: 'v5.0.9',
-  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.9',
+  latestTag: 'v5.1.0',
+  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.1.0',
   oneReadTag: 'v1.0.0',
   oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
   liveInstalls: '104+',
@@ -24,7 +24,7 @@ const FALLBACK_ORG_REPOS = [
     language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
-    badge: 'Flagship • v5.0.9',
+    badge: 'Flagship • v5.1.0',
   },
   {
     name: 'yomitsu-parsers',
@@ -102,7 +102,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     if (!live && !fb) return null;
     const desc =
       name === 'YoMiTsu'
-        ? fb.description.replace('v5.0.9', latestTag)
+        ? fb.description.replace('v5.1.0', latestTag)
         : live?.description || fb.description;
     return {
       name,
