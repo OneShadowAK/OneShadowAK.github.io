@@ -2,7 +2,7 @@
   "name": "YoMiTsu Official Source",
   "identifier": "io.github.yomitsuapp.source",
   "subtitle": "Read, watch, track & discuss across iPhone and iPadOS.",
-  "description": "Official AltStore & SideStore repository for YoMiTsu — unified pure-Kotlin & Compose Multiplatform suite for Comics, Novels, Anime, Donghua, Dramas & 7-service tracking (GPL-3.0).",
+  "description": "Official AltStore & SideStore repository for YoMiTsu \u2014 unified pure-Kotlin & Compose Multiplatform suite for Comics, Novels, Anime, Donghua, Dramas & 7-service tracking (GPL-3.0).",
   "iconURL": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
   "headerURL": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
   "website": "https://yomitsuapp.github.io/",
@@ -31,6 +31,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "5.3.0",
+          "date": "2026-12-28",
+          "localizedDescription": "Phase 4 KMP extractors (Ksoup 0.2.5 + Ktor 3.2.0), cross-device portable backup & WebDAV sync, cached macOS CI, Digital Neko branding sync & Phase 5 package manager feeds.",
+          "downloadURL": "https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.3.0/YoMiTsu-ios-ipados-v5.3.0.ipa",
+          "size": 18016207,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "5.2.0",
           "date": "2026-12-28",
