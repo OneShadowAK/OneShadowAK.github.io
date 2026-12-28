@@ -9,8 +9,8 @@ const TELEGRAM_URL = 'https://t.me/+ZmskPRQo9RFmMTI1';
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 7,
-  latestTag: 'v5.1.0',
-  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.1.0',
+  latestTag: 'v5.2.0',
+  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.2.0',
   oneReadTag: 'v1.0.0',
   oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
   liveInstalls: '104+',
@@ -24,7 +24,7 @@ const FALLBACK_ORG_REPOS = [
     language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
-    badge: 'Flagship • v5.1.0',
+    badge: 'Flagship • v5.2.0',
   },
   {
     name: 'yomitsu-parsers',
@@ -102,7 +102,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     if (!live && !fb) return null;
     const desc =
       name === 'YoMiTsu'
-        ? fb.description.replace('v5.1.0', latestTag)
+        ? fb.description.replace('v5.2.0', latestTag)
         : live?.description || fb.description;
     return {
       name,
@@ -675,9 +675,35 @@ function initHeaderControls() {
   }
 }
 
+function initDownloadHub() {
+  const tabs = document.querySelectorAll('[data-dl-tab]');
+  const panels = document.querySelectorAll('[data-dl-panel]');
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-dl-tab');
+      tabs.forEach((t) => {
+        const active = t === btn;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-dl-panel') === target);
+      });
+    });
+  });
+  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-text') || '';
+      const ok = await copyTextSafe(text);
+      showToast(ok ? 'Install command copied!' : 'Copy unavailable');
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderControls();
   initSmoothScrollAndChoreography();
+  initDownloadHub();
   initFilters();
   bindCardInteractions();
   bindMagneticElements();
