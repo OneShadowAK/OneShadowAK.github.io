@@ -14,7 +14,7 @@
 
   <!-- OpenGraph -->
   <meta property="og:title" content="Amit Kushwaha (@OneShadowAK) — 3D/4D Developer Portfolio" />
-  <meta property="og:description" content="Full-Stack Systems Builder, Android &amp; Kotlin Multiplatform Developer (YoMiTsu v5.0.6 · ONE READ v1.0.0), AI Development &amp; OCR Engineer, and Chinese Cultivation Localizer." />
+  <meta property="og:description" content="Full-Stack Systems Builder, Android &amp; Kotlin Multiplatform Developer (YoMiTsu v5.0.7 · ONE READ v1.0.0), AI Development &amp; OCR Engineer, and Chinese Cultivation Localizer." />
   <meta property="og:url" content="https://oneshadowak.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OneShadowAK Portfolio" />
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=20261226c" />
+  <link rel="stylesheet" href="./styles.css?v=20261228a" />
 
   <!-- Three.js Import Map (ES Module r170) -->
   <script type="importmap">
@@ -95,7 +95,7 @@
         "name": "YoMiTsu",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Android, Linux, Windows, macOS, iOS",
-        "softwareVersion": "3.5.4",
+        "softwareVersion": "5.0.7",
         "url": "https://github.com/YoMitsuApp/YoMiTsu",
         "downloadUrl": "https://github.com/YoMitsuApp/YoMiTsu/releases/latest",
         "author": {
@@ -164,11 +164,12 @@
       </a>
 
       <div class="nav-links">
-        <a href="#hero" class="active">About</a>
-        <a href="#yomitsu">YoMitsuApp</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Stack</a>
-        <a href="#contact">Contact</a>
+        <a href="#hero" class="active">Overview</a>
+        <a href="#yomitsu">8 Worlds</a>
+        <a href="#live-installs">Live Installs</a>
+        <a href="#sponsor">Sponsor &amp; Perks</a>
+        <a href="#request">Request Feature</a>
+        <a href="https://t.me/+QL-ESawMITQ0M2I1" data-telegram-link target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
 
       <div class="nav-actions">
@@ -201,10 +202,12 @@
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
-    <a href="#hero">About</a>
-    <a href="#yomitsu">YoMitsuApp</a>
+    <a href="#hero">Overview</a>
+    <a href="#yomitsu">8 Worlds</a>
+    <a href="#live-installs">Live Installs</a>
+    <a href="#sponsor">Sponsor &amp; Perks</a>
+    <a href="#request">Request Feature</a>
     <a href="#projects">Projects</a>
-    <a href="#skills">Stack</a>
     <a href="#contact">Contact</a>
   </div>
 
@@ -238,10 +241,11 @@
           <div class="hero-stats hero-stagger" aria-label="Live GitHub Statistics">
             <span class="stat-pill">Repos <strong id="stat-repos">7</strong></span>
             <span class="stat-pill">Followers <strong id="stat-followers">0</strong></span>
-            <span class="stat-pill">YoMiTsu <strong id="stat-release">v5.0.6</strong></span>
+            <span class="stat-pill">YoMiTsu <strong id="stat-release">v5.0.7</strong></span>
+            <span class="stat-pill">Live Installs <strong id="stat-installs">104+</strong></span>
             <span class="stat-pill">ONE READ <strong id="stat-oneread">v1.0.0</strong></span>
-            <span class="stat-pill">Android <strong>Live</strong> · KMP Desktop &amp; iOS <strong>Upcoming</strong></span>
-            <span class="stat-pill">Parsers <strong>1,000+ Sources</strong></span>
+            <span class="stat-pill">Android <strong>Live</strong> · KMP <strong>Upcoming</strong></span>
+            <span class="stat-pill">Parsers <strong>1,200+ Sources</strong></span>
           </div>
 
           <div class="hero-ctas hero-stagger">
@@ -249,10 +253,11 @@
               <span>Explore YoMitsuApp</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a class="btn btn-secondary magnetic" href="#contact">Get In Touch</a>
-            <button class="btn btn-gold magnetic" type="button" data-print-resume>
+            <a class="btn btn-gold magnetic" href="#sponsor">Sponsor on GitHub</a>
+            <a class="btn btn-secondary magnetic" href="#request">Request Feature</a>
+            <button class="btn btn-secondary magnetic" type="button" data-print-resume>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              <span>Download / Print Resume</span>
+              <span>Resume / Print</span>
             </button>
           </div>
         </div>
@@ -272,44 +277,41 @@
           <h2 class="section-title">YoMitsuApp Ecosystem</h2>
           <p class="section-subtitle">
             An open-source, native pure-Kotlin reading, watching, tracking, and community ecosystem — live on Android
-            (<code>YoMiTsu-android-v5.0.6.apk</code>) with upcoming Kotlin Multiplatform builds for Windows, Linux, macOS, and iOS/iPad.
+            (<code>YoMiTsu-android-v5.0.7.apk</code>) with upcoming Kotlin Multiplatform builds for Windows, Linux, macOS, and iOS/iPad.
           </p>
         </div>
 
         <div class="glass-card org-shell reveal">
           <div class="org-top">
             <div class="org-identity">
-              <div class="org-emblem" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <path d="M14 24L22 10L30 22H34L42 10L50 24L46 42L32 54L18 42L14 24Z" fill="#182038" stroke="#00E5FF" stroke-width="2.5"/>
-                  <path d="M22 30H29L25.5 36L22 30ZM35 30H42L38.5 36L35 30Z" fill="#00E5FF"/>
-                  <path d="M26 42Q32 47 38 42" stroke="#F5B942" stroke-width="2.4" stroke-linecap="round"/>
-                  <circle cx="32" cy="14" r="3" fill="#F5B942"/>
-                </svg>
+              <div class="org-emblem" aria-hidden="true" style="padding:0;overflow:hidden;border:2px solid rgba(139,92,246,0.65);border-radius:18px;">
+                <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu_logo.png" alt="YoMitsuApp 3D Cyber-Cat" style="width:100%;height:100%;object-fit:cover;display:block;" />
               </div>
               <div>
                 <h3>YoMitsuApp <span class="org-jp">(ヨミツ)</span></h3>
                 <p>
-                  Read · Watch · Track · Discuss · Report. Pure-Kotlin 8-panel suite featuring a detailed in-app
-                  Changelog &amp; Update Card, 10 dark-purple cyber-cat animated splash screens (6–10s), universal in-place
-                  broken-source reporting, Media3 streaming with real server labels, bottom-nav ambient FX, and 7-service Tracker sync.
+                  Read · Watch · Track · Discuss · Report. Pure-Kotlin 8-panel suite featuring 15 3D/4D Cyber-Cat animated splash
+                  screens (zero-black-screen launch + kinetic typography), GitHub Sponsors Hub, detailed in-app Changelog,
+                  universal broken-source reporting, Media3 streaming with real server labels, and 7-service Tracker sync.
                 </p>
               </div>
             </div>
 
             <div class="org-cta-group" style="display:flex;flex-wrap:wrap;gap:8px;">
-              <a class="btn btn-primary btn-sm magnetic" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.0.6/YoMiTsu-android-v5.0.6.apk" target="_blank" rel="noopener noreferrer">Download YoMiTsu-android-v5.0.6.apk</a>
+              <a class="btn btn-primary btn-sm magnetic" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.0.7/YoMiTsu-android-v5.0.7.apk" target="_blank" rel="noopener noreferrer">Download YoMiTsu-android-v5.0.7.apk</a>
+              <a class="btn btn-gold btn-sm magnetic" href="https://github.com/sponsors/OneShadowAK" target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a>
               <a class="btn btn-secondary btn-sm magnetic" href="https://github.com/YoMitsuApp/YoMiTsu" target="_blank" rel="noopener noreferrer">YoMiTsu App Repo</a>
               <a class="btn btn-secondary btn-sm magnetic" href="https://github.com/YoMitsuApp/yomitsu-parsers" target="_blank" rel="noopener noreferrer">YoMiTsu Parsers Repo</a>
               <a class="btn btn-secondary btn-sm magnetic" href="https://github.com/YoMitsuApp/yomitsu-parsers/issues/new" target="_blank" rel="noopener noreferrer">Report Broken Source</a>
               <a class="btn btn-secondary btn-sm magnetic" href="https://github.com/YoMitsuApp/YoMiTsu/issues/new" target="_blank" rel="noopener noreferrer">Report App Bug</a>
-              <a id="org-latest-release-btn" class="btn btn-secondary btn-sm magnetic" href="https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.6" target="_blank" rel="noopener noreferrer">Releases &amp; Changelog (v5.0.6)</a>
-              <a class="btn btn-gold btn-sm magnetic" data-telegram-link href="https://t.me/+QL-ESawMITQ0M2I1" target="_blank" rel="noopener noreferrer">Telegram Community</a>
+              <a id="org-latest-release-btn" class="btn btn-secondary btn-sm magnetic" href="https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.7" target="_blank" rel="noopener noreferrer">Latest Release (v5.0.7)</a>
+              <a class="btn btn-secondary btn-sm magnetic" data-telegram-link href="https://t.me/+QL-ESawMITQ0M2I1" target="_blank" rel="noopener noreferrer">Telegram Community</a>
             </div>
           </div>
 
-          <div class="hero-stats" style="margin-top:16px;" aria-label="Upcoming Kotlin Multiplatform Releases">
-            <span class="stat-pill">Android: <strong>YoMiTsu-android-v5.0.6.apk</strong></span>
+          <div id="live-installs" class="hero-stats" style="margin-top:16px;" aria-label="Live Installs and Upcoming KMP Releases">
+            <span class="stat-pill">Live Device Installs: <strong id="live-installs-count">104+</strong></span>
+            <span class="stat-pill">Android: <strong>YoMiTsu-android-v5.0.7.apk</strong></span>
             <span class="stat-pill">Windows (KMP): <strong>YoMiTsu-windows-v&lt;ver&gt;.msi</strong></span>
             <span class="stat-pill">Linux (KMP): <strong>YoMiTsu-linux-v&lt;ver&gt;.AppImage</strong></span>
             <span class="stat-pill">macOS (KMP): <strong>YoMiTsu-macos-v&lt;ver&gt;.dmg</strong></span>
@@ -321,7 +323,7 @@
           </div>
 
           <div style="margin-top:22px;">
-            <h4 style="margin:0 0 12px;color:#E8EEFF;font-size:1.05rem;">Live App Screenshots (v5.0.6)</h4>
+            <h4 style="margin:0 0 12px;color:#E8EEFF;font-size:1.05rem;">Live App Screenshots (v5.0.7)</h4>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;">
               <figure style="margin:0;text-align:center;"><img src="assets/screenshots/main_panel.png" alt="YoMiTsu Main Panel" loading="lazy" style="width:100%;border-radius:14px;border:1px solid rgba(255,255,255,0.14);" /><figcaption style="margin-top:6px;font-size:0.78rem;color:#B9C2D9;">Main Panel &amp; Nav FX</figcaption></figure>
               <figure style="margin:0;text-align:center;"><img src="assets/screenshots/portal_carousel.png" alt="YoMiTsu Portal Carousel" loading="lazy" style="width:100%;border-radius:14px;border:1px solid rgba(255,255,255,0.14);" /><figcaption style="margin-top:6px;font-size:0.78rem;color:#B9C2D9;">Portal Carousel</figcaption></figure>
@@ -344,6 +346,68 @@
               <a class="btn btn-secondary btn-sm" href="https://gitlab.com/trixnity/trixnity" target="_blank" rel="noopener noreferrer">Trixnity</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPONSOR & PERKS + REQUEST FEATURE (#sponsor, #request) -->
+    <section id="sponsor" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker gold">GitHub Sponsors · 100% Direct Payouts</span>
+          <h2 class="section-title">Support &amp; Sponsor YoMiTsu</h2>
+          <p class="section-subtitle">
+            Every contribution via <strong>github.com/sponsors/OneShadowAK</strong> goes 100% directly to keeping parsers
+            healthy, accelerating Kotlin Multiplatform desktop/iOS builds, and maintaining community infrastructure.
+          </p>
+        </div>
+
+        <div class="sponsor-grid reveal">
+          <article class="glass-card sponsor-card">
+            <span class="tag-chip emerald">Tier 1 · Supporter</span>
+            <h3>Verified Sponsor Badge</h3>
+            <p>Unlocks the gold Verified Sponsor badge inside YoMiTsu and places your GitHub handle on the public Sponsor Wall below.</p>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/sponsors/OneShadowAK" target="_blank" rel="noopener noreferrer">Sponsor on GitHub →</a>
+          </article>
+          <article class="glass-card sponsor-card featured">
+            <span class="tag-chip gold">Tier 2 · Cyber-Cat Patron</span>
+            <h3>Exclusive 3D Splash Outfits</h3>
+            <p>Unlock <strong>Royal Velvet Cape &amp; Crown</strong> and <strong>Santa Cyber-Cat Holiday</strong> 3D/4D animated splash screens directly inside the 3D Splash Studio.</p>
+            <a class="btn btn-gold btn-sm" href="https://github.com/sponsors/OneShadowAK" target="_blank" rel="noopener noreferrer">Become a Patron →</a>
+          </article>
+          <article class="glass-card sponsor-card">
+            <span class="tag-chip cyan">Tier 3 · Priority Builder</span>
+            <h3>Priority Feature &amp; Source Requests</h3>
+            <p>Submit tagged <code>sponsor-priority</code> issues straight into GitHub &amp; Telegram <code>#sponsor-requests</code> for expedited triage.</p>
+            <a class="btn btn-primary btn-sm" href="#request">Request a Feature →</a>
+          </article>
+        </div>
+
+        <div class="glass-card sponsor-wall reveal" style="margin-top:18px;padding:20px 24px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <h4 style="margin:0 0 4px;color:#FFE3A1;">Sponsor Wall · Founding Supporters</h4>
+              <p style="margin:0;color:#CBD5E1;font-size:0.9rem;">Be the first verified supporter featured here! Sponsors appear automatically after opting in on GitHub Sponsors.</p>
+            </div>
+            <a class="btn btn-gold btn-sm magnetic" href="https://github.com/sponsors/OneShadowAK" target="_blank" rel="noopener noreferrer">Support @OneShadowAK</a>
+          </div>
+        </div>
+
+        <div id="request" class="glass-card reveal" style="margin-top:18px;padding:22px 24px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <span class="section-kicker" style="margin-bottom:8px;">Feature &amp; Source Requests</span>
+              <h3 style="margin:0;font-size:1.35rem;">Request a Feature or Source</h3>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-primary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/issues/new?labels=sponsor-priority,enhancement&title=%5BFeature%20Request%5D%20" target="_blank" rel="noopener noreferrer">Feature Request (GitHub)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/yomitsu-parsers/issues/new?labels=source-request&title=%5BSource%20Request%5D%20" target="_blank" rel="noopener noreferrer">Source Request (Parsers)</a>
+              <a class="btn btn-gold btn-sm" data-telegram-link href="https://t.me/+QL-ESawMITQ0M2I1" target="_blank" rel="noopener noreferrer">Telegram #sponsor-requests</a>
+            </div>
+          </div>
+          <p style="margin:0;color:#CBD5E1;font-size:0.92rem;line-height:1.55;">
+            Inside YoMiTsu, open <strong>Settings → Support &amp; Sponsor → Request a Feature or Source</strong> to submit with automatic screenshots and instant routing to Telegram <code>#sponsor-requests</code>.
+          </p>
         </div>
       </div>
     </section>
@@ -747,6 +811,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=20261226c"></script>
+  <script type="module" src="./app.js?v=20261228a"></script>
 </body>
 </html>

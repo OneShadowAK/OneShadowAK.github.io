@@ -9,21 +9,22 @@ const TELEGRAM_URL = 'https://t.me/+QL-ESawMITQ0M2I1';
 const FALLBACK_STATS = {
   followers: 0,
   publicRepos: 7,
-  latestTag: 'v5.0.6',
-  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.6',
+  latestTag: 'v5.0.7',
+  latestUrl: 'https://github.com/YoMitsuApp/YoMiTsu/releases/tag/v5.0.7',
   oneReadTag: 'v1.0.0',
   oneReadUrl: 'https://github.com/OneShadowAK/ONE-READ/releases/tag/v1.0.0',
+  liveInstalls: '104+',
 };
 
 const FALLBACK_ORG_REPOS = [
   {
     name: 'YoMiTsu',
     description:
-      'Pure-Kotlin native Android 8-panel suite with detailed in-app Changelog & Update Card, 10 dark-purple cyber-cat animated splash screens (6–10s), universal in-place broken-source reporting, Media3 streaming, real server labels, bottom-nav ambient FX & 7-service Tracker sync.',
+      'Pure-Kotlin native Android 8-panel suite with 15 3D/4D Cyber-Cat animated splash screens, zero-black-screen launch, GitHub Sponsors Hub, detailed Changelog, Media3 streaming, real server labels & 7-service Tracker sync.',
     language: 'Kotlin',
     stars: 0,
     url: 'https://github.com/YoMitsuApp/YoMiTsu',
-    badge: 'Flagship • v5.0.6',
+    badge: 'Flagship • v5.0.7',
   },
   {
     name: 'yomitsu-parsers',
@@ -46,7 +47,7 @@ const FALLBACK_ORG_REPOS = [
 ];
 
 const FEATURED_ORDER = ['YoMiTsu', 'yomitsu-parsers', 'yomitsu-discussion'];
-const ZONE_IDS = ['hero', 'yomitsu', 'projects', 'skills', 'contact'];
+const ZONE_IDS = ['hero', 'yomitsu', 'sponsor', 'projects', 'skills', 'contact'];
 
 let sceneApi = null;
 let lenisInstance = null;
@@ -101,7 +102,7 @@ function renderOrgRepos(repos, latestTag = FALLBACK_STATS.latestTag) {
     if (!live && !fb) return null;
     const desc =
       name === 'YoMiTsu'
-        ? fb.description.replace('v5.0.6', latestTag)
+        ? fb.description.replace('v5.0.7', latestTag)
         : live?.description || fb.description;
     return {
       name,
@@ -168,12 +169,17 @@ function applyStats(stats) {
   const followersEl = document.getElementById('stat-followers');
   const reposEl = document.getElementById('stat-repos');
   const releaseEl = document.getElementById('stat-release');
+  const installsEl = document.getElementById('stat-installs');
+  const liveInstallsEl = document.getElementById('live-installs-count');
   const releaseBtn = document.getElementById('org-latest-release-btn');
   const oneReadEl = document.getElementById('stat-oneread');
   const oneReadBtn = document.getElementById('one-read-release-btn');
   if (followersEl) followersEl.textContent = String(stats.followers);
   if (reposEl) reposEl.textContent = String(stats.publicRepos);
   if (releaseEl) releaseEl.textContent = stats.latestTag;
+  const installsMsg = String(stats.liveInstalls || FALLBACK_STATS.liveInstalls);
+  if (installsEl) installsEl.textContent = installsMsg;
+  if (liveInstallsEl) liveInstallsEl.textContent = installsMsg;
   if (releaseBtn) {
     releaseBtn.href = stats.latestUrl;
     releaseBtn.textContent = `Latest Release (${stats.latestTag})`;
@@ -211,11 +217,12 @@ async function syncLiveGitHub() {
   renderOrgRepos(cached?.orgRepos || [], initialStats.latestTag);
 
   try {
-    const [user, release, orgRepos, oneReadRel] = await Promise.all([
+    const [user, release, orgRepos, oneReadRel, installsData] = await Promise.all([
       fetchJsonWithTimeout('https://api.github.com/users/OneShadowAK'),
       fetchJsonWithTimeout('https://api.github.com/repos/YoMitsuApp/YoMiTsu/releases/latest'),
       fetchJsonWithTimeout('https://api.github.com/orgs/YoMitsuApp/repos?sort=updated&per_page=10'),
       fetchJsonWithTimeout('https://api.github.com/repos/OneShadowAK/ONE-READ/releases/latest').catch(() => null),
+      fetchJsonWithTimeout('https://raw.githubusercontent.com/YoMitsuApp/.github/main/stats/live-installs.json').catch(() => null),
     ]);
     const stats = {
       followers: Number(user?.followers ?? FALLBACK_STATS.followers),
@@ -224,6 +231,7 @@ async function syncLiveGitHub() {
       latestUrl: String(release?.html_url || FALLBACK_STATS.latestUrl),
       oneReadTag: String(oneReadRel?.tag_name || FALLBACK_STATS.oneReadTag),
       oneReadUrl: String(oneReadRel?.html_url || FALLBACK_STATS.oneReadUrl),
+      liveInstalls: String(installsData?.message || FALLBACK_STATS.liveInstalls),
     };
     const reposList = Array.isArray(orgRepos) ? orgRepos : [];
     applyStats(stats);
