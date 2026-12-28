@@ -333,21 +333,30 @@
               </div>
             </div>
             <div class="dl-panel" data-dl-panel="windows">
-              <p><strong>Windows 10 / 11 (x64):</strong> Download the <code>.msi</code> installer or portable <code>.zip</code> archive. Run the installer — if Windows SmartScreen prompts on a fresh release, click <em>More info &rarr; Run anyway</em> and launch <strong>YoMiTsu</strong>.</p>
+              <p><strong>Windows 10 / 11 (x64):</strong> Download the <code>.msi</code> installer or portable <code>.zip</code> archive, or install via our Winget/Scoop manifests in <code>packaging/</code>. If SmartScreen prompts on a fresh release, click <em>More info &rarr; Run anyway</em>.</p>
+              <div class="dl-code-row">
+                <code>scoop install https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/packaging/scoop/yomitsu.json</code>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-text="scoop install https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/packaging/scoop/yomitsu.json">Copy</button>
+              </div>
               <div class="dl-actions">
                 <a class="btn btn-primary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-windows-x64-v5.2.0.msi" target="_blank" rel="noopener noreferrer">Download Windows .msi</a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-windows-x64-v5.2.0.zip" target="_blank" rel="noopener noreferrer">Portable .zip</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/blob/main/packaging/winget/YoMitsuApp.YoMiTsu.yaml" target="_blank" rel="noopener noreferrer">Winget Manifest</a>
               </div>
             </div>
             <div class="dl-panel" data-dl-panel="macos">
               <p><strong>macOS (Apple Silicon arm64):</strong> Download <code>YoMiTsu-macos-arm64-v5.2.0.dmg</code> (or <code>.zip</code>), drag <strong>YoMiTsu</strong> into <strong>Applications</strong>, and on first launch Control-click &rarr; <strong>Open</strong> (or allow under <em>System Settings &rarr; Privacy &amp; Security</em>).</p>
+              <div class="dl-code-row">
+                <code>brew install --cask https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/packaging/homebrew/Casks/yomitsu.rb</code>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-text="brew install --cask https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/packaging/homebrew/Casks/yomitsu.rb">Copy</button>
+              </div>
               <div class="dl-actions">
                 <a class="btn btn-primary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-macos-arm64-v5.2.0.dmg" target="_blank" rel="noopener noreferrer">Download macOS .dmg</a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-macos-arm64-v5.2.0.zip" target="_blank" rel="noopener noreferrer">Archive .zip</a>
               </div>
             </div>
             <div class="dl-panel" data-dl-panel="linux">
-              <p><strong>Linux (x64 Debian / Ubuntu / Universal):</strong> Install the <code>.deb</code> package or extract the portable tarball and run <code>./YoMiTsu/bin/YoMiTsu</code>.</p>
+              <p><strong>Linux (x64 Debian / Ubuntu / Arch AUR / Universal):</strong> Install the <code>.deb</code> package, build our Arch Linux <code>packaging/aur/PKGBUILD</code> (<code>yomitsu-bin</code>), or extract the portable tarball and run <code>./YoMiTsu/bin/YoMiTsu</code>.</p>
               <div class="dl-code-row">
                 <code>sudo apt install ./YoMiTsu-linux-x64-v5.2.0.deb</code>
                 <button type="button" class="btn btn-secondary btn-sm" data-copy-text="sudo apt install ./YoMiTsu-linux-x64-v5.2.0.deb">Copy</button>
@@ -355,13 +364,15 @@
               <div class="dl-actions">
                 <a class="btn btn-primary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-linux-x64-v5.2.0.deb" target="_blank" rel="noopener noreferrer">Download Linux .deb</a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-linux-x64-v5.2.0.tar.gz" target="_blank" rel="noopener noreferrer">Universal .tar.gz</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/tree/main/packaging/aur" target="_blank" rel="noopener noreferrer">Arch AUR PKGBUILD</a>
               </div>
             </div>
             <div class="dl-panel" data-dl-panel="ios">
-              <p><strong>iPadOS &amp; iOS (16.0+ Universal):</strong> Download the unsigned sideload-ready <code>.ipa</code> (supports iPhone compact navigation plus iPad Split View &amp; Stage Manager) and install via <strong>AltStore</strong>, <strong>SideStore</strong>, <strong>Sideloadly</strong>, or <strong>TrollStore</strong>.</p>
+              <p><strong>iPadOS &amp; iOS (16.0+ Universal):</strong> Add our official source feed to <strong>AltStore / SideStore</strong> in one tap, or sideload the unsigned <code>.ipa</code> via <strong>Sideloadly</strong> or <strong>TrollStore</strong> (supports iPhone compact navigation plus iPad Split View &amp; Stage Manager).</p>
               <div class="dl-actions">
-                <a class="btn btn-primary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-ios-ipados-v5.2.0.ipa" target="_blank" rel="noopener noreferrer">Download iOS/iPadOS .ipa</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-ios-simulator-v5.2.0.app.zip" target="_blank" rel="noopener noreferrer">Simulator .app.zip</a>
+                <a class="btn btn-primary btn-sm" href="altstore://source?url=https://oneshadowak.github.io/altstore-source.json">Add to AltStore / SideStore</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-ios-ipados-v5.2.0.ipa" target="_blank" rel="noopener noreferrer">Download iOS/iPadOS .ipa</a>
+                <a class="btn btn-secondary btn-sm" href="https://oneshadowak.github.io/altstore-source.json" target="_blank" rel="noopener noreferrer">Source Feed JSON</a>
               </div>
             </div>
           </div>

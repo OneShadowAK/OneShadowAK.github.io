@@ -1,0 +1,46 @@
+{
+  "name": "YoMiTsu Official Source",
+  "identifier": "io.github.yomitsuapp.source",
+  "subtitle": "Read, watch, track & discuss across iPhone and iPadOS.",
+  "description": "Official AltStore & SideStore repository for YoMiTsu — unified pure-Kotlin & Compose Multiplatform suite for Comics, Novels, Anime, Donghua, Dramas & 7-service tracking (GPL-3.0).",
+  "iconURL": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
+  "headerURL": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
+  "website": "https://yomitsuapp.github.io/",
+  "tintColor": "#8B5CF6",
+  "featuredApps": [
+    "io.github.yomitsuapp.yomitsu"
+  ],
+  "apps": [
+    {
+      "name": "YoMiTsu",
+      "bundleIdentifier": "io.github.yomitsuapp.yomitsu",
+      "developerName": "YoMitsuApp (Amit Kushwaha)",
+      "subtitle": "Comics, Novels, Anime, Donghua & Drama",
+      "localizedDescription": "Read, watch, track, and discuss across 8 isolated media worlds with 1,443 indexed sources, live MangaDex/AniList/KMP HTML extractors, 15 3D/4D Cyber-Cat splash animations, and cross-device portable backup + WebDAV sync.",
+      "iconURL": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
+      "tintColor": "#8B5CF6",
+      "category": "entertainment",
+      "screenshots": [
+        "https://oneshadowak.github.io/assets/screenshots/main_panel.png",
+        "https://oneshadowak.github.io/assets/screenshots/portal_carousel.png",
+        "https://oneshadowak.github.io/assets/screenshots/tracker_home.png",
+        "https://oneshadowak.github.io/assets/screenshots/startup_studio.png"
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "5.2.0",
+          "date": "2026-12-28",
+          "localizedDescription": "Universal iPhone & iPadOS support, Digital Neko app icon, 3D Cyber-Cat Splash Studio, 1,443 indexed sources & live MangaDex/AniList browsing.",
+          "downloadURL": "https://github.com/YoMitsuApp/YoMiTsu/releases/download/v5.2.0/YoMiTsu-ios-ipados-v5.2.0.ipa",
+          "size": 17546612,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
