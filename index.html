@@ -10,6 +10,7 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://oneshadowak.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <meta name="theme-color" content="#05060b" />
 
   <!-- OpenGraph -->
@@ -18,18 +19,21 @@
   <meta property="og:url" content="https://oneshadowak.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OneShadowAK Portfolio" />
+  <meta property="og:image" content="https://oneshadowak.github.io/assets/yomitsu-app-logo.png" />
+  <meta property="og:image:alt" content="YoMiTsu Digital Neko App Logo" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Amit Kushwaha (@OneShadowAK) — 3D/4D Developer Portfolio" />
   <meta name="twitter:description" content="Founder of YoMitsuApp &amp; ONE READ • Kotlin Multiplatform • Flutter + Rust • AI Development • Xianxia Translation." />
+  <meta name="twitter:image" content="https://oneshadowak.github.io/assets/yomitsu-app-logo.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=20261228a" />
+  <link rel="stylesheet" href="./styles.css?v=20261228b" />
 
   <!-- Three.js Import Map (ES Module r170) -->
   <script type="importmap">
@@ -55,6 +59,7 @@
         "name": "Amit Kushwaha",
         "alternateName": ["OneShadowAK", "Avan"],
         "url": "https://oneshadowak.github.io/",
+        "image": "https://oneshadowak.github.io/assets/oneshadowak-avatar.png",
         "email": "mailto:yomitsuapp@gmail.com",
         "jobTitle": "Full-Stack Systems Builder, AI Developer & Cross-Platform App Architect",
         "description": "Founder of YoMitsuApp and creator of ONE READ — building cross-platform Kotlin Multiplatform and Flutter + Rust applications, AI development/OCR/subtitle pipelines, offline neural TTS systems, and Chinese Xianxia/cultivation novel localizations.",
@@ -96,6 +101,8 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Android, Linux, Windows, macOS, iOS",
         "softwareVersion": "5.2.0",
+        "image": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
+        "logo": "https://oneshadowak.github.io/assets/yomitsu-app-logo.png",
         "url": "https://github.com/YoMitsuApp/YoMiTsu",
         "downloadUrl": "https://github.com/YoMitsuApp/YoMiTsu/releases/latest",
         "author": {
@@ -148,18 +155,7 @@
   <header class="nav-dock-wrap">
     <nav class="nav-dock" aria-label="Primary Navigation">
       <a class="brand-mark" href="#hero">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandG" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#00E5FF"/>
-              <stop offset="55%" stop-color="#7C5CFF"/>
-              <stop offset="100%" stop-color="#F5B942"/>
-            </linearGradient>
-          </defs>
-          <path d="M12 20L32 8L52 20V44L32 56L12 44V20Z" stroke="url(#brandG)" stroke-width="3" fill="#0B0F1E"/>
-          <path d="M21 26L32 19L43 26V38L32 45L21 38V26Z" stroke="#00E5FF" stroke-width="2.2"/>
-          <circle cx="32" cy="32" r="4" fill="#F5B942"/>
-        </svg>
+        <img src="./assets/oneshadowak-avatar.png" alt="OneShadowAK avatar" class="brand-avatar" width="28" height="28" />
         <span>OneShadowAK</span>
       </a>
 
@@ -284,8 +280,8 @@
         <div class="glass-card org-shell reveal">
           <div class="org-top">
             <div class="org-identity">
-              <div class="org-emblem" aria-hidden="true" style="padding:0;overflow:hidden;border:2px solid rgba(139,92,246,0.65);border-radius:18px;">
-                <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu_logo.png" alt="YoMitsuApp 3D Cyber-Cat" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              <div class="org-emblem" style="padding:0;overflow:hidden;border:2px solid rgba(139,92,246,0.65);border-radius:18px;">
+                <img src="./assets/yomitsu-app-logo.png" alt="YoMiTsu Digital Neko App Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
               </div>
               <div>
                 <h3>YoMitsuApp <span class="org-jp">(ヨミツ)</span></h3>
@@ -849,12 +845,31 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="glass-card footer-eco" aria-label="YoMitsuApp and OneShadowAK Repositories">
+        <strong>Ecosystem Repositories</strong>
+        <nav class="footer-eco-links" aria-label="Static Repository Directory">
+          <a href="https://github.com/YoMitsuApp" target="_blank" rel="noopener noreferrer">YoMitsuApp Org</a>
+          <a href="https://github.com/YoMitsuApp/YoMiTsu" target="_blank" rel="noopener noreferrer">YoMiTsu</a>
+          <a href="https://github.com/YoMitsuApp/yomitsu-parsers" target="_blank" rel="noopener noreferrer">yomitsu-parsers</a>
+          <a href="https://github.com/YoMitsuApp/yomitsu-discussion" target="_blank" rel="noopener noreferrer">yomitsu-discussion</a>
+          <a href="https://github.com/YoMitsuApp/yomitsu-originals" target="_blank" rel="noopener noreferrer">yomitsu-originals</a>
+          <a href="https://github.com/YoMitsuApp/YoMiTsu-TTS" target="_blank" rel="noopener noreferrer">YoMiTsu-TTS</a>
+          <a href="https://github.com/YoMitsuApp/YoMiTsu-NovelTranslator" target="_blank" rel="noopener noreferrer">YoMiTsu-NovelTranslator</a>
+          <a href="https://github.com/YoMitsuApp/YoMiTsu-ComicTranslator" target="_blank" rel="noopener noreferrer">YoMiTsu-ComicTranslator</a>
+          <a href="https://yomitsuapp.github.io/" target="_blank" rel="noopener noreferrer">YoMitsuApp Landing</a>
+          <a href="https://github.com/OneShadowAK" target="_blank" rel="noopener noreferrer">OneShadowAK</a>
+          <a href="https://github.com/OneShadowAK/ONE-READ" target="_blank" rel="noopener noreferrer">ONE-READ</a>
+          <a href="https://github.com/OneShadowAK/OmniNotes" target="_blank" rel="noopener noreferrer">OmniNotes</a>
+          <a href="https://github.com/OneShadowAK/Astra" target="_blank" rel="noopener noreferrer">Astra</a>
+        </nav>
+      </div>
       <div class="footer-inner footer-card">
         <span>© 2026 Amit Kushwaha (@OneShadowAK) · Founder of YoMitsuApp</span>
         <div class="footer-links">
           <a href="#hero">Top</a>
           <a href="https://github.com/OneShadowAK" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/YoMitsuApp" target="_blank" rel="noopener noreferrer">YoMitsuApp</a>
+          <a href="https://yomitsuapp.github.io/" target="_blank" rel="noopener noreferrer">yomitsuapp.github.io</a>
           <a href="./sitemap.xml">Sitemap</a>
         </div>
       </div>
